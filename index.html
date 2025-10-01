@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الشطرنج - Windows 7 Style</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+    <!-- الشاشة الرئيسية -->
+    <div id="main-menu" class="screen active">
+        <div class="menu-container">
+            <h1>شطرنج</h1>
+            <div class="menu-buttons">
+                <button id="play-offline" class="menu-btn">العب أوفلاين</button>
+                <button id="play-online" class="menu-btn">العب أونلاين</button>
+                <button id="leaderboard" class="menu-btn">ترتيب اللاعبين</button>
+                <button id="settings" class="menu-btn">الإعدادات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اختيار مستوى الصعوبة -->
+    <div id="difficulty-menu" class="screen">
+        <div class="menu-container">
+            <h1>اختر مستوى الصعوبة</h1>
+            <div class="menu-buttons">
+                <button data-level="1" class="difficulty-btn">مبتدئ</button>
+                <button data-level="2" class="difficulty-btn">متوسط</button>
+                <button data-level="3" class="difficulty-btn">صعب</button>
+                <button data-level="4" class="difficulty-btn">خبير</button>
+                <button id="back-to-main" class="menu-btn">رجوع</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة اللعبة -->
+    <div id="game-screen" class="screen">
+        <div id="game-container"></div>
+        <div id="game-controls">
+            <button id="undo-move">تراجع عن الحركة</button>
+            <button id="resign-game">استسلم</button>
+            <button id="back-to-menu">العودة للقائمة</button>
+        </div>
+        <div id="game-info">
+            <div id="turn-indicator">دور: الأبيض</div>
+            <div id="status-message"></div>
+        </div>
+    </div>
+
+    <!-- شاشة ترتيب اللاعبين -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="menu-container">
+            <h1>ترتيب اللاعبين</h1>
+            <div id="leaderboard-list">
+                <!-- سيتم ملؤها ديناميكيًا -->
+            </div>
+            <button id="back-from-leaderboard" class="menu-btn">رجوع</button>
+        </div>
+    </div>
+
+    <!-- شاشة الإعدادات -->
+    <div id="settings-screen" class="screen">
+        <div class="menu-container">
+            <h1>الإعدادات</h1>
+            <div class="settings-options">
+                <div class="setting">
+                    <label for="sound-toggle">الصوت:</label>
+                    <input type="checkbox" id="sound-toggle" checked>
+                </div>
+                <div class="setting">
+                    <label for="animation-toggle">الحركات المتحركة:</label>
+                    <input type="checkbox" id="animation-toggle" checked>
+                </div>
+                <div class="setting">
+                    <label for="theme-select">السمة:</label>
+                    <select id="theme-select">
+                        <option value="classic">كلاسيكي</option>
+                        <option value="wood">خشب</option>
+                        <option value="marble">رخام</option>
+                    </select>
+                </div>
+            </div>
+            <button id="back-from-settings" class="menu-btn">رجوع</button>
+        </div>
+    </div>
+
+    <script src="js/three-scene.js"></script>
+    <script src="js/chess-ai.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e5799 0%, #207cca 51%, #2989d8 100%);
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-btn, .difficulty-btn {
+    background: linear-gradient(to bottom, #4a8cff, #1e5dc4);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.menu-btn:hover, .difficulty-btn:hover {
+    background: linear-gradient(to bottom, #5a9cff, #2e6dd4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.menu-btn:active, .difficulty-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#game-container {
+    width: 100%;
+    height: 80%;
+    position: relative;
+}
+
+#game-controls {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+#game-info {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+#leaderboard-list {
+    margin: 20px 0;
+    text-align: right;
+}
+
+.leaderboard-item {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+}
+
+.settings-options {
+    margin: 20px 0;
+    text-align: right;
+}
+
+.setting {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting label {
+    margin-left: 10px;
+}
+
+#theme-select {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 4px;
+    color: white;
+    padding: 5px 10px;
+}
+
+/* أنماط لوحة الشطرنج ثلاثية الأبعاد */
+.chess-piece {
+    cursor: pointer;
+}
+
+.valid-move {
+    background-color: rgba(0, 100, 255, 0.5);
+    border-radius: 50%;
+}
+
+.capture-move {
+    background-color: rgba(255, 0, 0, 0.5);
+    border-radius: 50%;
+}
+
+.selected-piece {
+    box-shadow: 0 0 10px 3px yellow;
+}
